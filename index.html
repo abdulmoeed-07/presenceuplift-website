@@ -181,19 +181,12 @@ nav.scrolled{border-bottom-color:var(--line)}
 
 /* about */
 .about{background:var(--mist)}
-.about .split{grid-template-columns:1.25fr .75fr;align-items:center}
+.about .why{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:48px}
+.about h2{max-width:24ch}
 .why{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:28px 32px;margin-top:40px}
 .why h3{font-size:19px;margin-bottom:4px;display:flex;align-items:center;gap:10px}
 .why h3 svg{color:var(--teal-deep)}
 .why p{color:var(--slate);font-size:16px}
-.founders{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.founder{background:#fff;border-radius:var(--r-lg);padding:32px 24px;text-align:center}
-.founder .face{width:96px;height:96px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;font:700 28px var(--display);color:var(--ink)}
-.founder:nth-child(1) .face{background:#FFE7A8}
-.founder:nth-child(2) .face{background:var(--teal-soft)}
-.founder h3{font-size:20px}
-.founder p{color:var(--slate);font-size:15px}
-.founder-note{grid-column:1/-1;font-size:15px;color:var(--slate);text-align:center}
 
 /* faq */
 .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
@@ -247,7 +240,7 @@ footer{padding:40px 0 48px;border-top:1px solid var(--line);color:var(--slate);f
   .steps::before{display:none}
   .faq-grid .head{position:static}
   .faq-grid,.split{gap:32px}
-  .about .split{gap:48px;grid-template-columns:1fr}
+  .about .why{grid-template-columns:1fr 1fr}
   .contact-box{padding:40px 28px;gap:36px}
   .nav-links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 0}
   .nav-links.open{display:flex}
@@ -260,7 +253,7 @@ footer{padding:40px 0 48px;border-top:1px solid var(--line);color:var(--slate);f
   .hero{padding:48px 0 64px}
   .hero .lead{font-size:17px}
   .hero-ctas .btn{flex:1 1 100%}
-  .svc-grid,.steps,.why,.founders{grid-template-columns:1fr}
+  .svc-grid,.steps,.about .why{grid-template-columns:1fr}
   .svc-grid{gap:36px}
   .nav-cta{display:none}
   .contact-box{padding:32px 20px;border-radius:22px}
@@ -464,7 +457,7 @@ footer{padding:40px 0 48px;border-top:1px solid var(--line);color:var(--slate);f
 </section>
 
 <section class="about" id="about">
-  <div class="wrap split">
+  <div class="wrap">
     <div>
       <span class="kicker">Why Presence Uplift</span>
       <h2>A small, focused team that treats your brand like ours.</h2>
@@ -474,11 +467,6 @@ footer{padding:40px 0 48px;border-top:1px solid var(--line);color:var(--slate);f
         <li><h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Direct founder access</h3><p>You work with the founders, not a chain of account managers.</p></li>
         <li><h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Transparent results</h3><p>Clear monthly reports, month-to-month plans, and you own all your content.</p></li>
       </ul>
-    </div>
-    <div class="founders">
-      <div class="founder"><div class="face" aria-hidden="true">AM</div><h3>Abdul Moeed</h3><p>Co-founder, strategy and growth</p></div>
-      <div class="founder"><div class="face" aria-hidden="true">RA</div><h3>Rana Ahmad</h3><p>Co-founder, creative and content</p></div>
-      <p class="founder-note">You'll speak to one of us on your audit call.</p>
     </div>
   </div>
 </section>
