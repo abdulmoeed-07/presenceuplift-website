@@ -106,18 +106,11 @@ nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var
 .note a{text-decoration:underline}
 
 /* why */
-.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.why-list{display:grid;gap:14px}
+.why-list{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .why-item{display:flex;gap:14px;padding:18px;border-radius:var(--radius);border:1px solid var(--line);background:#fff}
 .why-item .icon{margin:0;flex-shrink:0}
 .why-item h3{font-size:16px;margin-bottom:2px}
 .why-item p{color:var(--muted);font-size:15px}
-.founders{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.founder{text-align:center;padding:28px 18px;border-radius:var(--radius);border:1px solid var(--line);background:#fff}
-.founder .avatar{width:80px;height:80px;margin:0 auto 14px;background:var(--bg2)}
-.founder .avatar div{font-size:22px}
-.founder h3{font-size:17px}
-.founder span{color:var(--muted);font-size:14px}
 
 /* faq */
 .faq{max-width:780px}
@@ -143,7 +136,7 @@ footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 .reveal{opacity:1}
 
 @media (max-width:960px){
-  .hero-grid,.why-grid{grid-template-columns:1fr}
+  .hero-grid{grid-template-columns:1fr}
   .phone-wrap{display:none}
   .grid3,.grid-services,.plans{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr 1fr}
@@ -156,7 +149,7 @@ footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-s
   .hero h1{font-size:30px}
 }
 @media (max-width:560px){
-  .steps,.founders{grid-template-columns:1fr}
+  .steps,.why-list{grid-template-columns:1fr}
   .cta-box{padding:36px 20px}
   .hero{padding:56px 0 48px}
   .section-head h2,.cta-box h2{font-size:24px}
@@ -322,7 +315,7 @@ footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 </section>
 
 <section id="about">
-  <div class="wrap why-grid">
+  <div class="wrap">
     <div>
       <div class="section-head reveal" style="margin-bottom:34px">
         <span class="eyebrow">Why Presence Uplift</span>
@@ -331,14 +324,8 @@ footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-s
       <div class="why-list">
         <div class="why-item reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div><h3>Fast turnaround</h3><p>Our time zone means your work progresses while you sleep. Wake up to drafts ready for review.</p></div></div>
         <div class="why-item reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><div><h3>Strategy first</h3><p>Every post has a purpose: reach, trust, or conversion. No random content.</p></div></div>
-        <div class="why-item reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div><h3>Direct founder access</h3><p>You work directly with the founders, not a chain of account managers.</p></div></div>
+        <div class="why-item reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div><h3>Direct access</h3><p>You talk directly to the people creating your content, not a chain of account managers.</p></div></div>
         <div class="why-item reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 17v-3M12 17v-6M16 17v-4"/></svg></div><div><h3>Transparent results</h3><p>Clear monthly reports, month-to-month plans, and full ownership of your content.</p></div></div>
-      </div>
-    </div>
-    <div class="reveal">
-      <div class="founders">
-        <div class="founder"><div class="avatar"><div>AM</div></div><h3>Abdul Moeed</h3><span>Co-founder · Strategy &amp; Growth</span></div>
-        <div class="founder"><div class="avatar"><div>RA</div></div><h3>Rana Ahmad</h3><span>Co-founder · Creative &amp; Content</span></div>
       </div>
     </div>
   </div>
