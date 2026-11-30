@@ -9,166 +9,280 @@
 <meta property="og:description" content="Content, strategy and growth for Instagram, TikTok, Facebook & LinkedIn. Book a free audit.">
 <meta property="og:url" content="https://presenceuplift.com">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#030F22">
+<meta property="og:image" content="https://presenceuplift.com/assets/og-image.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="canonical" href="https://presenceuplift.com/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111827'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EPU%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="assets/favicon-48.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#ffffff; --bg2:#f7f7f8; --card:#ffffff; --line:#e5e7eb;
-  --text:#111827; --muted:#4b5563; --accent:#111827;
-  --radius:12px;
+  --paper:#FFFFFF; --mist:#F2F4F8; --line:#E3E6EE;
+  --ink:#030F22; --slate:#575C73;
+  --teal:#1FDBCB; --teal-hover:#5CE6DA; --teal-deep:#0A7A72; --teal-soft:#DAF7F3; --sun:#FFC857; --sea:#0A7A72;
+  --r-lg:20px; --r-md:12px; --r-sm:8px;
+  --display:Sora,Figtree,system-ui,sans-serif;
+  --body:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
-h1,h2,h3,.logo{font-family:Inter,system-ui,sans-serif;line-height:1.25;letter-spacing:-.01em;font-weight:600}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);line-height:1.15;letter-spacing:-.015em;font-weight:600}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
-.grad-text{color:inherit}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:8px;font-weight:500;font-size:15px;transition:background .2s,border-color .2s}
-.btn-primary{background:#111827;color:#fff;border:1px solid #111827}
-.btn-primary:hover{background:#374151}
-.btn-ghost{border:1px solid var(--line);color:var(--text);background:#fff}
-.btn-ghost:hover{border-color:#9ca3af}
-.eyebrow{display:inline-block;font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-section{padding:72px 0}
-.section-head{max-width:640px;margin-bottom:40px}
-.section-head h2{font-size:28px;margin-bottom:12px}
-.section-head p{color:var(--muted);font-size:16px}
+img,svg{display:block}
+:focus-visible{outline:3px solid var(--teal-deep);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:var(--r-sm);z-index:100}
+.skip:focus{left:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;font-weight:600;font-size:16px;border:1.5px solid transparent;cursor:pointer;font-family:inherit;transition:background-color .15s,border-color .15s,transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--teal);color:var(--ink)}
+.btn-primary:hover{background:var(--teal-hover)}
+.btn-quiet{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.btn-quiet:hover{border-color:var(--ink)}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-light:hover{background:var(--teal-soft)}
+
+section{padding:96px 0}
+.kicker{display:block;font-size:15px;font-weight:600;color:var(--teal-deep);margin-bottom:12px}
+h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:14px}
+.sub{color:var(--slate);font-size:18px;max-width:58ch}
 
 /* nav */
-nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{display:flex;align-items:center;gap:8px;font-size:18px}
-.logo-mark{display:none}
-.nav-links{display:flex;gap:28px;font-size:15px;color:var(--muted)}
-.nav-links a:hover{color:var(--text)}
-.nav-cta{padding:8px 16px;font-size:14px}
-.burger{display:none;background:none;border:0;color:var(--text);font-size:24px;cursor:pointer}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+nav.scrolled{border-bottom-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:-.02em}
+.logo img{flex-shrink:0;border-radius:9px}
+.contact-mark{position:absolute;left:-36px;bottom:-56px;width:220px;opacity:.08;pointer-events:none}
+.nav-links{display:flex;gap:30px;font-size:16px;color:var(--slate);font-weight:500}
+.nav-links a{padding:6px 0}
+.nav-links a:hover{color:var(--ink)}
+.nav-right{display:flex;align-items:center;gap:8px}
+.nav-cta{min-height:42px;padding:9px 18px;font-size:15px}
+.burger{display:none;width:44px;height:44px;border:0;background:none;color:var(--ink);cursor:pointer;border-radius:var(--r-sm)}
+.burger svg{margin:auto}
 
 /* hero */
-.hero{padding:80px 0 64px}
-.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
-.hero h1{font-size:36px;margin-bottom:18px}
-.hero p.lead{font-size:17px;color:var(--muted);max-width:560px;margin-bottom:28px}
-.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
-.platforms{display:flex;gap:8px;flex-wrap:wrap}
-.chip{padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--muted);background:#fff}
+.hero{padding:72px 0 88px;background:
+  radial-gradient(600px 400px at 85% 30%,var(--teal-soft),transparent 70%),
+  radial-gradient(500px 360px at 70% 85%,#FFF4D6,transparent 70%)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(36px,4.8vw,56px);font-weight:700;letter-spacing:-.03em;margin-bottom:20px;max-width:14ch}
+.hero .lead{font-size:19px;color:var(--slate);max-width:52ch;margin-bottom:32px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+.assure{list-style:none;display:flex;flex-wrap:wrap;gap:10px 24px;font-size:15px;color:var(--slate)}
+.assure li{display:flex;align-items:center;gap:8px}
+.assure svg{color:var(--sea)}
 
-/* phone mock */
-.phone{position:relative;margin:0 auto;width:260px;aspect-ratio:9/18.5;border-radius:36px;background:#fff;border:1px solid var(--line);padding:10px}
-.screen{height:100%;border-radius:28px;background:var(--bg2);overflow:hidden;padding:16px 14px}
-.ig-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.avatar{width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:#fff}
-.avatar div{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:14px;color:var(--text)}
-.ig-stats{display:flex;gap:12px;font-size:11px;color:var(--muted)}
-.ig-stats b{display:block;color:var(--text);font-size:13px}
-.ig-bio{font-size:11px;color:var(--muted);margin-bottom:12px}
-.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-.ig-grid span{aspect-ratio:1;border-radius:4px;background:#e5e7eb}
-.ig-grid span:nth-child(even){background:#d1d5db}
-.float{display:none}
+/* before / after profile */
+.demo{justify-self:center;width:100%;max-width:360px}
+.toggle{display:flex;background:var(--mist);border:1px solid var(--line);border-radius:999px;padding:4px;margin:0 auto 18px;width:fit-content}
+.toggle button{border:0;background:none;font:600 15px var(--body);color:var(--slate);padding:9px 22px;border-radius:999px;cursor:pointer;min-height:40px}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.phone{background:#fff;border:1px solid var(--line);border-radius:40px;padding:12px;box-shadow:0 30px 60px -30px rgba(3,15,34,.35)}
+.screen{border-radius:30px;background:#fff;border:1px solid var(--line);overflow:hidden;padding:20px 16px 16px}
+.p-top{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.p-av{width:64px;height:64px;border-radius:50%;padding:3px;background:var(--line);flex-shrink:0;transition:background .4s}
+.p-av span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#fff;border:2px solid #fff;font:700 18px var(--display);color:var(--slate)}
+.p-name{font-weight:600;font-size:15px;line-height:1.3}
+.p-cat{font-size:13px;color:var(--slate)}
+.p-bio{font-size:13px;line-height:1.45;color:var(--ink);min-height:38px;margin-bottom:10px}
+.p-btn{display:block;text-align:center;font-size:13px;font-weight:600;padding:8px;border-radius:var(--r-sm);background:var(--mist);color:var(--slate);margin-bottom:12px;transition:background .4s,color .4s}
+.p-hl{display:flex;gap:12px;margin-bottom:14px;min-height:62px}
+.p-hl div{text-align:center;font-size:11px;color:var(--slate)}
+.p-hl i{display:block;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);margin:0 auto 4px;transition:background .4s,border-color .4s}
+.p-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.p-grid span{aspect-ratio:4/5;background:var(--mist);position:relative;overflow:hidden;transition:background .5s}
+.p-grid span b{position:absolute;inset:8px;font:600 10px/1.2 var(--display);color:#fff;opacity:0;transition:opacity .4s .15s;display:flex;align-items:flex-end}
+.p-grid span svg{position:absolute;top:6px;right:6px;opacity:0;transition:opacity .4s .15s}
+.caption{text-align:center;font-size:13px;color:var(--slate);margin-top:14px}
+/* after state */
+.demo.after .p-av{background:conic-gradient(from 200deg,var(--sun),var(--teal),#8B5CF6,var(--sun))}
+.demo.after .p-av span{color:var(--sea)}
+.demo.after .p-btn{background:var(--teal);color:var(--ink)}
+.demo.after .p-hl i{border-color:var(--ink)}
+.demo.after .p-hl div:nth-child(1) i{background:#FFE7A8}
+.demo.after .p-hl div:nth-child(2) i{background:#CDEDEA}
+.demo.after .p-hl div:nth-child(3) i{background:#FFDCE2}
+.demo.after .p-hl div:nth-child(4) i{background:#E4E0FA}
+.demo.after .p-grid b,.demo.after .p-grid svg{opacity:1}
+.demo.after .p-grid span:nth-child(1){background:#0A7A72}
+.demo.after .p-grid span:nth-child(2){background:linear-gradient(160deg,#F7B267,#E0566E)}
+.demo.after .p-grid span:nth-child(3){background:var(--ink)}
+.demo.after .p-grid span:nth-child(4){background:linear-gradient(160deg,#FFD97A,#F0A33A)}
+.demo.after .p-grid span:nth-child(5){background:#7C6FD8}
+.demo.after .p-grid span:nth-child(6){background:linear-gradient(160deg,#4FE3D6,#0A7A72)}
+.demo.after .p-grid span:nth-child(7){background:#12B5A7}
+.demo.after .p-grid span:nth-child(8){background:linear-gradient(160deg,#1C3050,#030F22)}
+.demo.after .p-grid span:nth-child(9){background:#F2A65A}
+.demo:not(.after) .p-grid span:nth-child(n+4){background:#fff;outline:1px dashed var(--line);outline-offset:-1px}
 
 /* problems */
-.problems{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.grid3,.grid-services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-.icon{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);display:grid;place-items:center;color:var(--text);margin-bottom:14px}
-.card h3{font-size:17px;margin-bottom:8px}
-.card p{color:var(--muted);font-size:15px}
+.problems{background:var(--mist)}
+.split{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.pain{list-style:none}
+.pain li{display:grid;grid-template-columns:48px 1fr;gap:18px;padding:26px 0;border-top:1px solid var(--line)}
+.pain li:first-child{border-top:0;padding-top:4px}
+.pain .ic{width:48px;height:48px;border-radius:14px;background:#fff;display:grid;place-items:center;color:var(--teal-deep)}
+.pain h3{font-size:21px;margin-bottom:4px}
+.pain p{color:var(--slate)}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 40px;margin-top:56px}
+.svc .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:18px;color:var(--ink)}
+.svc:nth-child(6n+1) .ic{background:#FFE7A8}
+.svc:nth-child(6n+2) .ic{background:#FFDCE2}
+.svc:nth-child(6n+3) .ic{background:var(--teal-soft)}
+.svc:nth-child(6n+4) .ic{background:#E4E0FA}
+.svc:nth-child(6n+5) .ic{background:#FFE7A8}
+.svc:nth-child(6n+6) .ic{background:var(--teal-soft)}
+.svc h3{font-size:20px;margin-bottom:8px}
+.svc p{color:var(--slate);font-size:16px}
+.platforms{display:flex;flex-wrap:wrap;gap:10px;margin-top:56px;padding-top:32px;border-top:1px solid var(--line);align-items:center}
+.platforms span:first-child{color:var(--slate);font-size:15px;margin-right:6px}
+.chip{padding:7px 14px;border-radius:999px;background:var(--mist);font-size:15px;font-weight:500}
 
 /* process */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
-.step{padding:24px;border-radius:var(--radius);border:1px solid var(--line);background:#fff}
-.step::before{counter-increment:s;content:"Step " counter(s);display:block;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:8px}
-.step h3{font-size:17px;margin-bottom:6px}
-.step p{color:var(--muted);font-size:15px}
+.process{background:var(--ink);color:#fff}
+.process .kicker{color:var(--teal)}
+.process .sub{color:#C3C6D8}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:56px;position:relative}
+.steps::before{content:"";position:absolute;top:24px;left:24px;right:24px;height:2px;background:linear-gradient(90deg,var(--teal),var(--sun))}
+.step{position:relative}
+.num{width:50px;height:50px;border-radius:50%;background:var(--ink);border:2px solid var(--teal);display:grid;place-items:center;font:700 20px var(--display);margin-bottom:22px;position:relative}
+.step:nth-child(n+3) .num{border-color:var(--sun)}
+.step h3{font-size:21px;margin-bottom:8px}
+.step p{color:#C3C6D8;font-size:16px}
+.process .cta-line{margin-top:56px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.process .cta-line p{color:#C3C6D8}
 
 /* pricing */
-.pricing{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
-.plan{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;display:flex;flex-direction:column;position:relative}
-.plan.featured{border:2px solid #111827}
-.badge{position:absolute;top:-12px;left:24px;background:#111827;color:#fff;font-size:12px;font-weight:500;padding:3px 10px;border-radius:999px}
-.plan h3{font-size:19px;margin-bottom:4px}
-.plan .for{color:var(--muted);font-size:14px;margin-bottom:18px}
-.price{font-size:30px;font-weight:600;margin-bottom:2px}
-.price small{font-size:15px;color:var(--muted);font-weight:400}
-.from{font-size:13px;color:var(--muted);margin-bottom:18px}
-.plan ul{list-style:none;margin-bottom:24px;flex:1}
-.plan li{padding:7px 0 7px 24px;position:relative;font-size:15px;border-bottom:1px solid #f3f4f6}
-.plan li:last-child{border:0}
-.plan li::before{content:"✓";position:absolute;left:0;top:7px;color:var(--text);font-size:14px}
-.plan .btn{justify-content:center}
-.note{text-align:center;color:var(--muted);margin-top:28px;font-size:15px}
-.note a{text-decoration:underline}
+.center{text-align:center;margin:0 auto}
+.center .sub{margin:0 auto}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px;align-items:start}
+.plan{border:1px solid var(--line);border-radius:var(--r-lg);padding:32px 28px;display:flex;flex-direction:column;background:#fff;height:100%}
+.plan.featured{border:2px solid var(--teal);box-shadow:0 24px 48px -28px rgba(10,122,114,.5);position:relative}
+.badge{position:absolute;top:-14px;left:28px;background:var(--teal);color:var(--ink);font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px}
+.plan h3{font-size:24px}
+.plan .for{color:var(--slate);font-size:15px;margin:6px 0 22px;min-height:46px}
+.price{font:700 44px/1 var(--display);letter-spacing:-.03em}
+.price small{font:500 16px var(--body);color:var(--slate);letter-spacing:0}
+.from{font-size:14px;color:var(--slate);margin:8px 0 24px}
+.plan ul{list-style:none;margin-bottom:28px;flex:1}
+.plan li{display:flex;gap:10px;padding:8px 0;font-size:16px}
+.plan li svg{flex-shrink:0;margin-top:4px;color:var(--sea)}
+.note{text-align:center;color:var(--slate);margin-top:32px;font-size:16px}
+.note a{color:var(--teal-deep);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
-/* why */
-.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.why-list{display:grid;gap:14px}
-.why-item{display:flex;gap:14px;padding:18px;border-radius:var(--radius);border:1px solid var(--line);background:#fff}
-.why-item .icon{margin:0;flex-shrink:0}
-.why-item h3{font-size:16px;margin-bottom:2px}
-.why-item p{color:var(--muted);font-size:15px}
-.founders{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.founder{text-align:center;padding:28px 18px;border-radius:var(--radius);border:1px solid var(--line);background:#fff}
-.founder .avatar{width:80px;height:80px;margin:0 auto 14px;background:var(--bg2)}
-.founder .avatar div{font-size:22px}
-.founder h3{font-size:17px}
-.founder span{color:var(--muted);font-size:14px}
+/* about */
+.about{background:var(--mist)}
+.about .split{grid-template-columns:1.25fr .75fr;align-items:center}
+.why{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:28px 32px;margin-top:40px}
+.why h3{font-size:19px;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+.why h3 svg{color:var(--teal-deep)}
+.why p{color:var(--slate);font-size:16px}
+.founders{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.founder{background:#fff;border-radius:var(--r-lg);padding:32px 24px;text-align:center}
+.founder .face{width:96px;height:96px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;font:700 28px var(--display);color:var(--ink)}
+.founder:nth-child(1) .face{background:#FFE7A8}
+.founder:nth-child(2) .face{background:var(--teal-soft)}
+.founder h3{font-size:20px}
+.founder p{color:var(--slate);font-size:15px}
+.founder-note{grid-column:1/-1;font-size:15px;color:var(--slate);text-align:center}
 
 /* faq */
-.faq{max-width:780px}
-details{border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-bottom:10px}
-summary{cursor:pointer;list-style:none;padding:16px 20px;font-weight:500;font-size:16px;display:flex;justify-content:space-between;gap:20px}
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+.faq-grid .head{position:sticky;top:110px}
+.faq-grid .head p{color:var(--slate);margin-top:6px}
+.faq-grid .head a{color:var(--teal-deep);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:22px 0;font-weight:600;font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:24px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:20px;color:var(--muted);line-height:1}
-details[open] summary::after{content:"−"}
-details p{padding:0 20px 16px;color:var(--muted);font-size:15px}
+summary .pm{flex-shrink:0;width:32px;height:32px;border-radius:50%;background:var(--mist);display:grid;place-items:center;transition:transform .2s,background .2s}
+details[open] summary .pm{transform:rotate(45deg);background:var(--teal-soft);color:var(--teal-deep)}
+details p{padding:0 48px 22px 0;color:var(--slate)}
 
-/* cta */
-.cta-box{border-radius:var(--radius);padding:48px 32px;text-align:center;background:var(--bg2);border:1px solid var(--line)}
-.cta-box h2{font-size:28px;margin-bottom:12px}
-.cta-box p{color:var(--muted);font-size:16px;max-width:560px;margin:0 auto 24px}
-.contact-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+/* contact */
+.contact{padding:0 0 96px}
+.contact-box{background:var(--ink);color:#fff;border-radius:28px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:56px;position:relative;overflow:hidden}
+.contact-box::after{content:"";position:absolute;width:420px;height:420px;right:-160px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(31,219,203,.35),transparent 65%);pointer-events:none}
+.contact-box .kicker{color:var(--teal)}
+.contact-box h2{font-size:clamp(28px,3.4vw,40px)}
+.contact-box .sub{color:#C3C6D8}
+.gets{list-style:none;margin:28px 0;display:grid;gap:12px}
+.gets li{display:flex;gap:12px;color:#E6E8F2}
+.gets svg{flex-shrink:0;margin-top:4px;color:var(--sun)}
+.alt{color:#C3C6D8;font-size:15px}
+.alt a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+form{background:#fff;color:var(--ink);border-radius:var(--r-lg);padding:28px;display:grid;gap:16px;position:relative;z-index:1}
+label{display:grid;gap:6px;font-size:15px;font-weight:600}
+input,select,textarea{font:400 16px var(--body);color:var(--ink);border:1.5px solid var(--line);border-radius:var(--r-md);padding:12px 14px;background:#fff;width:100%;min-height:48px}
+textarea{min-height:88px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal-deep);box-shadow:0 0 0 3px var(--teal-soft)}
+.form-note{font-size:13px;color:var(--slate);text-align:center}
 
 /* footer */
-footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer{padding:40px 0 48px;border-top:1px solid var(--line);color:var(--slate);font-size:15px}
 .foot-in{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.foot-links{display:flex;gap:20px}
-.foot-links a:hover{color:var(--text)}
+.foot-links{display:flex;gap:24px;flex-wrap:wrap}
+.foot-links a:hover{color:var(--ink)}
 
-.reveal{opacity:1}
+/* mobile sticky CTA */
+.mbar{display:none}
 
 @media (max-width:960px){
-  .hero-grid,.why-grid{grid-template-columns:1fr}
-  .phone-wrap{display:none}
-  .grid3,.grid-services,.plans{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr 1fr}
-  .nav-links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line)}
+  section{padding:72px 0}
+  .hero-grid,.split,.faq-grid,.contact-box{grid-template-columns:1fr}
+  .hero-grid{gap:48px}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .plans{grid-template-columns:1fr;max-width:480px;margin-left:auto;margin-right:auto}
+  .plan .for{min-height:0}
+  .steps{grid-template-columns:1fr 1fr;gap:40px 32px}
+  .steps::before{display:none}
+  .faq-grid .head{position:static}
+  .faq-grid,.split{gap:32px}
+  .about .split{gap:48px;grid-template-columns:1fr}
+  .contact-box{padding:40px 28px;gap:36px}
+  .nav-links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 0}
   .nav-links.open{display:flex}
-  .nav-links a{padding:14px 24px;border-top:1px solid var(--line)}
-  .burger{display:block}
-  .nav-cta{display:none}
-  section{padding:56px 0}
-  .hero h1{font-size:30px}
+  .nav-links a{padding:14px 24px;font-size:17px}
+  .burger{display:grid}
 }
-@media (max-width:560px){
-  .steps,.founders{grid-template-columns:1fr}
-  .cta-box{padding:36px 20px}
-  .hero{padding:56px 0 48px}
-  .section-head h2,.cta-box h2{font-size:24px}
+@media (max-width:600px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .hero{padding:48px 0 64px}
+  .hero .lead{font-size:17px}
+  .hero-ctas .btn{flex:1 1 100%}
+  .svc-grid,.steps,.why,.founders{grid-template-columns:1fr}
+  .svc-grid{gap:36px}
+  .nav-cta{display:none}
+  .contact-box{padding:32px 20px;border-radius:22px}
+  form{padding:22px 18px}
+  .contact{padding-bottom:64px}
+  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;transform:translateY(140%);transition:transform .25s}
+  .mbar.show{transform:none}
+  .mbar .btn{flex:1;box-shadow:0 12px 30px -10px rgba(3,15,34,.5)}
+  footer{padding-bottom:100px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<nav id="nav">
+<nav id="nav" aria-label="Main">
   <div class="wrap nav-in">
-    <a href="#top" class="logo">
-      <span class="logo-mark"><svg width="20" height="20" viewBox="0 0 64 64"><defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff4d6d"/><stop offset="1" stop-color="#ffb547"/></linearGradient></defs><path d="M14 46 L32 18 L50 46" fill="none" stroke="url(#lg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <a href="#top" class="logo" aria-label="Presence Uplift, back to top">
+      <img src="assets/logo-tile.png" width="36" height="36" alt="">
       Presence Uplift
     </a>
     <div class="nav-links" id="links">
@@ -178,222 +292,321 @@ footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-s
       <a href="#about">About</a>
       <a href="#faq">FAQ</a>
     </div>
-    <a href="#contact" class="btn btn-primary nav-cta">Free Audit</a>
-    <button class="burger" id="burger" aria-label="Open menu">☰</button>
+    <div class="nav-right">
+      <a href="#contact" class="btn btn-primary nav-cta">Get a free audit</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
   </div>
 </nav>
 
+<main id="main">
 <header class="hero" id="top">
   <div class="wrap hero-grid">
-    <div class="reveal">
-      <span class="eyebrow">Social Media Growth Agency</span>
-      <h1>Turn your social media into a <span class="grad-text">client magnet.</span></h1>
-      <p class="lead">We plan, create and manage scroll-stopping content for growing businesses in the US, UK, Canada, Australia and the UAE, so you get more followers, more trust and more clients without lifting a finger.</p>
+    <div>
+      <h1>Turn your social media into a client magnet.</h1>
+      <p class="lead">We plan, create and post scroll-stopping content for growing businesses in the US, UK, Canada, Australia and the UAE. You get a page that looks active, builds trust and brings in enquiries, without doing it yourself.</p>
       <div class="hero-ctas">
-        <a href="#contact" class="btn btn-primary">Get a Free Profile Audit →</a>
-        <a href="#pricing" class="btn btn-ghost">See Packages</a>
+        <a href="#contact" class="btn btn-primary">Get a free profile audit</a>
+        <a href="#pricing" class="btn btn-quiet">See packages</a>
       </div>
-      <div class="platforms">
-        <span class="chip">Instagram</span><span class="chip">TikTok</span><span class="chip">Facebook</span><span class="chip">LinkedIn</span><span class="chip">Meta &amp; TikTok Ads</span>
-      </div>
+      <ul class="assure">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Month-to-month plans</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>You approve every post</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Audit back within 48 hours</li>
+      </ul>
     </div>
-    <div class="phone-wrap reveal">
+
+    <div class="demo" id="demo">
+      <div class="toggle" role="group" aria-label="Show the example profile before or after">
+        <button type="button" aria-pressed="true" data-state="before">Before</button>
+        <button type="button" aria-pressed="false" data-state="after">After</button>
+      </div>
       <div class="phone">
-        <div class="float f1"><i>♥</i><div><b>More engagement</b><br><span style="color:var(--muted)">content people save &amp; share</span></div></div>
-        <div class="float f2"><i>↗</i><div><b>More enquiries</b><br><span style="color:var(--muted)">DMs that turn into clients</span></div></div>
         <div class="screen">
-          <div class="ig-top">
-            <div class="avatar"><div>YB</div></div>
-            <div class="ig-stats"><div><b>248</b>posts</div><div><b>12.4K</b>followers</div><div><b>310</b>following</div></div>
+          <div class="p-top">
+            <div class="p-av"><span>HD</span></div>
+            <div>
+              <div class="p-name">Harbor Dental Studio</div>
+              <div class="p-cat" data-before="Dentist" data-after="Family dentist · Austin, TX">Dentist</div>
+            </div>
           </div>
-          <div class="ig-bio"><b style="color:var(--text)">Your Brand</b><br>Consistent. On-brand. Growing.<br>Book a call ↓</div>
-          <div class="ig-grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <p class="p-bio" data-before="Welcome to our page!" data-after="Gentle, modern dental care for the whole family. Same-week appointments.">Welcome to our page!</p>
+          <span class="p-btn" data-before="Message" data-after="Book an appointment">Message</span>
+          <div class="p-hl" aria-hidden="true">
+            <div><i></i><span data-before="" data-after="Reviews"></span></div>
+            <div><i></i><span data-before="" data-after="Our team"></span></div>
+            <div><i></i><span data-before="" data-after="Offers"></span></div>
+            <div><i></i><span data-before="" data-after="FAQ"></span></div>
+          </div>
+          <div class="p-grid" aria-hidden="true">
+            <span><b>3 signs you need a check-up</b></span>
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg><b>Meet Dr. Lee</b></span>
+            <span><b>"Best visit I've had"</b></span>
+            <span><b>Whitening myths</b></span>
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg><b>A day at the studio</b></span>
+            <span><b>Kids' first visit guide</b></span>
+            <span><b>New patient offer</b></span>
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg><b>Flossing in 30 sec</b></span>
+            <span><b>Open Saturdays</b></span>
+          </div>
         </div>
       </div>
+      <p class="caption" id="cap">An example profile before a Presence Uplift makeover.</p>
     </div>
   </div>
 </header>
 
 <section class="problems">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Sound familiar?</span>
-      <h2>Great business. <span class="grad-text">Invisible online.</span></h2>
-      <p>Most businesses lose clients to competitors simply because those competitors look better on social media.</p>
+  <div class="wrap split">
+    <div>
+      <span class="kicker">Sound familiar?</span>
+      <h2>Great business. Invisible online.</h2>
+      <p class="sub">Customers check your social pages before they call. If your competitor's page looks better, they get the client.</p>
     </div>
-    <div class="grid3">
-      <div class="card reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><h3>No time to post</h3><p>You're busy running the business. Posting consistently keeps slipping down the to-do list, and your page looks inactive.</p></div>
-      <div class="card reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17l-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/></svg></div><h3>Posts get no reach</h3><p>You post sometimes, but views and likes stay flat. Without a strategy, the algorithm doesn't show your content to new people.</p></div>
-      <div class="card reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Followers don't become clients</h3><p>Even when people find you, nothing guides them to book, buy or message. Your page isn't built to convert.</p></div>
-    </div>
+    <ul class="pain">
+      <li><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div><h3>No time to post</h3><p>You're busy running the business. Posting keeps slipping down the to-do list, and your page starts to look closed.</p></div></li>
+      <li><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17l-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/></svg></div><div><h3>Posts get no reach</h3><p>You post now and then, but views stay flat. Without a plan, the algorithm doesn't show your content to new people.</p></div></li>
+      <li><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><h3>Followers don't become clients</h3><p>Even when people find you, nothing tells them how to book, buy or message. Your page isn't set up to convert.</p></div></li>
+    </ul>
   </div>
 </section>
 
 <section id="services">
   <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">What we do</span>
-      <h2>Everything your social media needs, <span class="grad-text">done for you.</span></h2>
-      <p>One team handling strategy, content, posting and growth, so you can focus on your business.</p>
+    <span class="kicker">What we do</span>
+    <h2>Everything your social media needs, done for you.</h2>
+    <p class="sub">One team handles strategy, content, posting and growth, so you can focus on your business.</p>
+    <div class="svc-grid">
+      <div class="svc"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36z"/></svg></div><h3>Strategy and profile setup</h3><p>Audience research, competitor review, content pillars, and a profile makeover (bio, highlights, links) built to turn visitors into enquiries.</p></div>
+      <div class="svc"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg></div><h3>Content creation</h3><p>On-brand posts, carousels and stories, with captions and hashtags written for your audience.</p></div>
+      <div class="svc"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 13l5.22 3.48a.5.5 0 0 0 .78-.42V7.94a.5.5 0 0 0-.75-.43L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></div><h3>Reels and short video</h3><p>Scripted and edited Reels and TikToks, the fastest way to reach people who don't know you yet.</p></div>
+      <div class="svc"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>Scheduling and posting</h3><p>A monthly content calendar you approve in advance. We post at the best times on every platform.</p></div>
+      <div class="svc"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Community management</h3><p>We reply to comments and engage with your audience, so your page feels alive and trustworthy.</p></div>
+      <div class="svc"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></div><h3>Paid ads and reporting</h3><p>Meta and TikTok ad campaigns to scale what works, plus a clear monthly report in plain language.</p></div>
     </div>
-    <div class="grid-services">
-      <div class="card svc reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36z"/></svg></div><h3>Strategy &amp; Profile Setup</h3><p>Audience research, competitor analysis, content pillars, and a profile makeover (bio, highlights, links) built to convert visitors.</p></div>
-      <div class="card svc reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg></div><h3>Content Creation</h3><p>On-brand posts, carousels and stories designed to stop the scroll, with captions and hashtags written for your audience.</p></div>
-      <div class="card svc reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 13l5.22 3.48a.5.5 0 0 0 .78-.42V7.94a.5.5 0 0 0-.75-.43L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></div><h3>Reels &amp; Short Video</h3><p>Scripted and edited reels and TikToks, the format that gets you in front of new people fastest.</p></div>
-      <div class="card svc reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>Scheduling &amp; Management</h3><p>A monthly content calendar you approve in advance. We post at the best times on every platform.</p></div>
-      <div class="card svc reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Community Management</h3><p>We reply to comments and engage with your audience so your page feels alive and trusted.</p></div>
-      <div class="card svc reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></div><h3>Paid Ads &amp; Reporting</h3><p>Meta and TikTok ad campaigns to scale results, plus a clear monthly report showing what's working.</p></div>
-    </div>
+    <div class="platforms"><span>Platforms we manage</span><span class="chip">Instagram</span><span class="chip">TikTok</span><span class="chip">Facebook</span><span class="chip">LinkedIn</span></div>
   </div>
 </section>
 
-<section id="process" style="padding-top:0">
+<section class="process" id="process">
   <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">How it works</span>
-      <h2>From first call to <span class="grad-text">growing page</span> in 4 steps.</h2>
-    </div>
-    <div class="steps">
-      <div class="step reveal"><h3>Free audit call</h3><p>We review your current profiles and show you exactly what's holding them back.</p></div>
-      <div class="step reveal"><h3>Custom strategy</h3><p>We build a plan around your goals, audience, and brand voice.</p></div>
-      <div class="step reveal"><h3>Create &amp; publish</h3><p>You approve the monthly calendar, and we design, write, and post everything.</p></div>
-      <div class="step reveal"><h3>Report &amp; grow</h3><p>Monthly reports with clear numbers. We double down on what works.</p></div>
-    </div>
+    <span class="kicker">How it works</span>
+    <h2>From first call to a growing page in four steps.</h2>
+    <ol class="steps">
+      <li class="step"><div class="num">1</div><h3>Free audit</h3><p>We review your profiles and show you exactly what's holding them back.</p></li>
+      <li class="step"><div class="num">2</div><h3>Custom strategy</h3><p>We build a plan around your goals, your audience and your brand voice.</p></li>
+      <li class="step"><div class="num">3</div><h3>Create and publish</h3><p>You approve the monthly calendar. We design, write and post everything.</p></li>
+      <li class="step"><div class="num">4</div><h3>Report and grow</h3><p>Monthly reports with clear numbers. We do more of what works.</p></li>
+    </ol>
+    <div class="cta-line"><a href="#contact" class="btn btn-light">Start with step 1</a><p>It's free and there's no obligation.</p></div>
   </div>
 </section>
 
-<section class="pricing" id="pricing">
+<section id="pricing">
   <div class="wrap">
-    <div class="section-head reveal" style="margin-left:auto;margin-right:auto;text-align:center">
-      <span class="eyebrow">Packages</span>
-      <h2>Simple monthly plans. <span class="grad-text">No long contracts.</span></h2>
-      <p>Pick a starting point. Every plan can be tailored to your business.</p>
+    <div class="center">
+      <span class="kicker">Packages</span>
+      <h2>Simple monthly plans. No long contracts.</h2>
+      <p class="sub">Pick a starting point. Every plan can be tailored to your business.</p>
     </div>
     <div class="plans">
-      <div class="plan reveal">
+      <div class="plan">
         <h3>Starter</h3>
         <p class="for">For businesses that need a consistent presence</p>
-        <div class="price">$499<small>/month</small></div>
-        <p class="from">starting price</p>
+        <div class="price">$499<small> /month</small></div>
+        <p class="from">Starting price</p>
         <ul>
-          <li>2 platforms</li>
-          <li>12 designed posts / month</li>
-          <li>Captions &amp; hashtag research</li>
-          <li>Profile optimization</li>
-          <li>Scheduling &amp; posting</li>
-          <li>Monthly performance report</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>2 platforms</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>12 designed posts a month</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Captions and hashtag research</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Profile optimisation</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Scheduling and posting</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Monthly performance report</li>
         </ul>
-        <a href="#contact" class="btn btn-ghost">Get Started</a>
+        <a href="#contact" class="btn btn-quiet" data-plan="Starter">Choose Starter</a>
       </div>
-      <div class="plan featured reveal">
+      <div class="plan featured">
         <span class="badge">Most popular</span>
         <h3>Growth</h3>
         <p class="for">For businesses ready to grow fast</p>
-        <div class="price">$999<small>/month</small></div>
-        <p class="from">starting price</p>
+        <div class="price">$999<small> /month</small></div>
+        <p class="from">Starting price</p>
         <ul>
-          <li>3 platforms</li>
-          <li>20 posts / month</li>
-          <li>6 reels / short videos</li>
-          <li>Stories &amp; engagement content</li>
-          <li>Community management</li>
-          <li>Monthly strategy call &amp; report</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>3 platforms</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>20 posts a month</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>6 Reels or short videos</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Stories and engagement content</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Community management</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Monthly strategy call and report</li>
         </ul>
-        <a href="#contact" class="btn btn-primary">Get Started</a>
+        <a href="#contact" class="btn btn-primary" data-plan="Growth">Choose Growth</a>
       </div>
-      <div class="plan reveal">
+      <div class="plan">
         <h3>Premium</h3>
         <p class="for">For brands that want full-service growth</p>
-        <div class="price">$1,799<small>/month</small></div>
-        <p class="from">starting price</p>
+        <div class="price">$1,799<small> /month</small></div>
+        <p class="from">Starting price</p>
         <ul>
-          <li>Up to 4 platforms</li>
-          <li>30 posts / month</li>
-          <li>12 reels / short videos</li>
-          <li>Full community management</li>
-          <li>Meta / TikTok ads management</li>
-          <li>Bi-weekly calls &amp; detailed reports</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Up to 4 platforms</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>30 posts a month</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>12 Reels or short videos</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Full community management</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Meta and TikTok ads management</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Calls every two weeks and detailed reports</li>
         </ul>
-        <a href="#contact" class="btn btn-ghost">Get Started</a>
+        <a href="#contact" class="btn btn-quiet" data-plan="Premium">Choose Premium</a>
       </div>
     </div>
-    <p class="note">Ad spend is billed separately by the platform. Need something different? <a href="#contact" class="grad-text" style="font-weight:600">Ask for a custom plan.</a></p>
+    <p class="note">Ad spend is billed separately by the platform. Need something different? <a href="#contact" data-plan="Custom plan">Ask for a custom plan</a></p>
   </div>
 </section>
 
-<section id="about">
-  <div class="wrap why-grid">
+<section class="about" id="about">
+  <div class="wrap split">
     <div>
-      <div class="section-head reveal" style="margin-bottom:34px">
-        <span class="eyebrow">Why Presence Uplift</span>
-        <h2>A small, focused team that <span class="grad-text">treats your brand like ours.</span></h2>
-      </div>
-      <div class="why-list">
-        <div class="why-item reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div><h3>Fast turnaround</h3><p>Our time zone means your work progresses while you sleep. Wake up to drafts ready for review.</p></div></div>
-        <div class="why-item reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><div><h3>Strategy first</h3><p>Every post has a purpose: reach, trust, or conversion. No random content.</p></div></div>
-        <div class="why-item reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div><h3>Direct founder access</h3><p>You work directly with the founders, not a chain of account managers.</p></div></div>
-        <div class="why-item reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 17v-3M12 17v-6M16 17v-4"/></svg></div><div><h3>Transparent results</h3><p>Clear monthly reports, month-to-month plans, and full ownership of your content.</p></div></div>
-      </div>
+      <span class="kicker">Why Presence Uplift</span>
+      <h2>A small, focused team that treats your brand like ours.</h2>
+      <ul class="why">
+        <li><h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>Fast turnaround</h3><p>Our time zone means work moves forward while you sleep. Wake up to drafts ready for review.</p></li>
+        <li><h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Strategy first</h3><p>Every post has a job: reach, trust or conversion. No random content.</p></li>
+        <li><h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Direct founder access</h3><p>You work with the founders, not a chain of account managers.</p></li>
+        <li><h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Transparent results</h3><p>Clear monthly reports, month-to-month plans, and you own all your content.</p></li>
+      </ul>
     </div>
-    <div class="reveal">
-      <div class="founders">
-        <div class="founder"><div class="avatar"><div>AM</div></div><h3>Abdul Moeed</h3><span>Co-founder · Strategy &amp; Growth</span></div>
-        <div class="founder"><div class="avatar"><div>RA</div></div><h3>Rana Ahmad</h3><span>Co-founder · Creative &amp; Content</span></div>
-      </div>
+    <div class="founders">
+      <div class="founder"><div class="face" aria-hidden="true">AM</div><h3>Abdul Moeed</h3><p>Co-founder, strategy and growth</p></div>
+      <div class="founder"><div class="face" aria-hidden="true">RA</div><h3>Rana Ahmad</h3><p>Co-founder, creative and content</p></div>
+      <p class="founder-note">You'll speak to one of us on your audit call.</p>
     </div>
   </div>
 </section>
 
-<section id="faq" style="padding-top:0">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">FAQ</span>
-      <h2>Questions, <span class="grad-text">answered.</span></h2>
+<section id="faq">
+  <div class="wrap faq-grid">
+    <div class="head">
+      <span class="kicker">FAQ</span>
+      <h2>Questions, answered.</h2>
+      <p>Something else on your mind? <a href="#contact">Ask us directly</a> and we'll get back to you.</p>
     </div>
-    <div class="faq">
-      <details class="reveal"><summary>Do I need to sign a long-term contract?</summary><p>No. All plans are month-to-month. We earn your business every month with results.</p></details>
-      <details class="reveal"><summary>How do you work with clients in other countries?</summary><p>Everything runs online: video calls, a shared content calendar for approvals, and WhatsApp or email for quick questions. We schedule calls at times that suit your time zone.</p></details>
-      <details class="reveal"><summary>Will I approve content before it's posted?</summary><p>Always. You get the full monthly calendar to review, and nothing goes live without your approval.</p></details>
-      <details class="reveal"><summary>When will I see results?</summary><p>Most clients notice a more professional, active page within the first two weeks. Growth in reach and enquiries builds month over month as the strategy compounds.</p></details>
-      <details class="reveal"><summary>How do payments work?</summary><p>Plans are billed monthly in advance in USD. We accept international payments through Payoneer, Wise and bank transfer.</p></details>
+    <div>
+      <details><summary>Do I need to sign a long-term contract?<span class="pm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>No. All plans are month-to-month. We earn your business every month with results.</p></details>
+      <details><summary>How do you work with clients in other countries?<span class="pm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Everything runs online: video calls, a shared content calendar for approvals, and WhatsApp or email for quick questions. We schedule calls at times that suit your time zone.</p></details>
+      <details><summary>Will I approve content before it's posted?<span class="pm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Always. You get the full monthly calendar to review, and nothing goes live without your approval.</p></details>
+      <details><summary>Do I need to be on camera?<span class="pm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>No. We can build your content around graphics, carousels, product shots and voice-overs. If you're happy to film a little, we'll script it and keep it short.</p></details>
+      <details><summary>When will I see results?<span class="pm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Your page will look more professional and active within the first two weeks. Growth in reach and enquiries builds month over month as the strategy compounds.</p></details>
+      <details><summary>Who owns the content and accounts?<span class="pm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>You do. Your accounts stay in your name, and everything we create for you is yours to keep, even if you stop working with us.</p></details>
+      <details><summary>How do payments work?<span class="pm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Plans are billed monthly in advance in USD. We accept international payments through Payoneer, Wise and bank transfer.</p></details>
     </div>
   </div>
 </section>
 
-<section id="contact" style="padding-top:0">
+<section class="contact" id="contact">
   <div class="wrap">
-    <div class="cta-box reveal">
-      <span class="eyebrow">Free, no obligation</span>
-      <h2>Get your free <span class="grad-text">social media audit.</span></h2>
-      <p>Send us your Instagram or TikTok handle. Within 48 hours we'll reply with a personalised review of what to fix and how to grow.</p>
-      <div class="contact-row">
-        <a class="btn btn-primary" href="mailto:presenceuplift@gmail.com?subject=Free%20Social%20Media%20Audit&body=Hi%20Presence%20Uplift%2C%0A%0AMy%20business%3A%20%0AMy%20Instagram%2FTikTok%20handle%3A%20%0AWhat%20I%20want%20to%20achieve%3A%20%0A"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg> Email us for an audit</a>
-        <a class="btn btn-ghost" href="https://www.instagram.com/presenceuplift/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> DM us on Instagram</a>
+    <div class="contact-box">
+      <img class="contact-mark" src="assets/logo-mark.png" alt="" width="246" height="300">
+      <div>
+        <span class="kicker">Free, no obligation</span>
+        <h2>Get your free social media audit.</h2>
+        <p class="sub">Tell us where to find you. Within 48 hours we'll send a personalised review of your page.</p>
+        <ul class="gets">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>What's stopping visitors from becoming clients</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>How your page compares with two competitors</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Three quick fixes you can make today</li>
+        </ul>
+        <p class="alt">Prefer to chat? <a href="https://www.instagram.com/presenceuplift/" target="_blank" rel="noopener">DM us on Instagram</a> or email <a href="mailto:presenceuplift@gmail.com">presenceuplift@gmail.com</a></p>
       </div>
-      <p style="margin:26px auto 0;font-size:15px">presenceuplift@gmail.com</p>
+      <form id="audit" novalidate>
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Business name<input name="business" autocomplete="organization" required></label>
+        <label>Instagram or TikTok handle<input name="handle" placeholder="@yourbusiness" required></label>
+        <label>What do you want most?
+          <select name="goal">
+            <option>More enquiries and bookings</option>
+            <option>More followers and reach</option>
+            <option>A more professional-looking page</option>
+            <option>Help with ads</option>
+          </select>
+        </label>
+        <label>Package you're interested in
+          <select name="plan" id="plan">
+            <option>Not sure yet</option>
+            <option>Starter</option>
+            <option>Growth</option>
+            <option>Premium</option>
+            <option>Custom plan</option>
+          </select>
+        </label>
+        <button class="btn btn-primary" type="submit">Request my free audit</button>
+        <p class="form-note" id="fnote">This opens your email app with your details filled in. Just press send.</p>
+      </form>
     </div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap foot-in">
-    <a href="#top" class="logo" style="font-size:18px">Presence Uplift</a>
+    <a href="#top" class="logo">
+      <img src="assets/logo-tile.png" width="30" height="30" alt="">
+      Presence Uplift
+    </a>
     <div class="foot-links">
       <a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
       <a href="https://www.instagram.com/presenceuplift/" target="_blank" rel="noopener">Instagram</a>
+      <a href="mailto:presenceuplift@gmail.com">Email</a>
     </div>
     <span>© <span id="yr">2026</span> Presence Uplift. All rights reserved.</span>
   </div>
 </footer>
 
+<div class="mbar" id="mbar"><a href="#contact" class="btn btn-primary">Get a free audit</a></div>
+
 <script>
-  const nav=document.getElementById('nav');
-  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10));
-  const links=document.getElementById('links');
-  document.getElementById('burger').onclick=()=>links.classList.toggle('open');
-  links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  const nav=document.getElementById('nav'), mbar=document.getElementById('mbar'), contact=document.getElementById('contact');
+  addEventListener('scroll',()=>{
+    nav.classList.toggle('scrolled',scrollY>10);
+    const r=contact.getBoundingClientRect();
+    mbar.classList.toggle('show',scrollY>500 && r.top>innerHeight);
+  },{passive:true});
+
+  const links=document.getElementById('links'), burger=document.getElementById('burger');
+  burger.onclick=()=>{const o=links.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+  links.querySelectorAll('a').forEach(a=>a.onclick=()=>{links.classList.remove('open');burger.setAttribute('aria-expanded',false)});
+
+  // Before / after profile
+  const demo=document.getElementById('demo'), cap=document.getElementById('cap');
+  const btns=demo.querySelectorAll('.toggle button');
+  let touched=false;
+  function setState(s){
+    demo.classList.toggle('after',s==='after');
+    btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.state===s));
+    demo.querySelectorAll('[data-before]').forEach(el=>el.textContent=el.dataset[s]);
+    cap.textContent=s==='after'?'The same example profile after a Presence Uplift makeover.':'An example profile before a Presence Uplift makeover.';
+  }
+  btns.forEach(b=>b.onclick=()=>{touched=true;setState(b.dataset.state)});
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    setTimeout(()=>{if(!touched)setState('after')},1800);
+  }
+
+  // Pricing buttons pre-select the package
+  const plan=document.getElementById('plan');
+  document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{plan.value=a.dataset.plan}));
+
+  // Audit form opens a pre-filled email
+  const form=document.getElementById('audit'), fnote=document.getElementById('fnote');
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const d=Object.fromEntries(new FormData(form));
+    const missing=['name','business','handle'].filter(k=>!d[k].trim());
+    form.querySelectorAll('input').forEach(i=>i.setAttribute('aria-invalid',missing.includes(i.name)));
+    if(missing.length){fnote.textContent='Please fill in your name, business name and handle so we know whose page to audit.';fnote.style.color='#B42318';form.querySelector('[aria-invalid="true"]').focus();return}
+    fnote.textContent='This opens your email app with your details filled in. Just press send.';fnote.style.color='';
+    const body=`Hi Presence Uplift,\n\nPlease send me a free social media audit.\n\nName: ${d.name}\nBusiness: ${d.business}\nHandle: ${d.handle}\nMain goal: ${d.goal}\nPackage: ${d.plan}\n`;
+    location.href='mailto:presenceuplift@gmail.com?subject='+encodeURIComponent('Free audit request: '+d.business)+'&body='+encodeURIComponent(body);
+  });
+
   document.getElementById('yr').textContent=new Date().getFullYear();
 </script>
 </body>
